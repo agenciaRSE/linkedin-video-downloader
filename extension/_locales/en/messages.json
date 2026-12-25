@@ -1,0 +1,32 @@
+{
+  "name": {
+    "message": "Video Downloader for LinkedIn"
+  },
+  "description": {
+    "message": "Save the original MP4 of any LinkedIn video in one click. Audio in sync, no limits, no account."
+  },
+  "download": {
+    "message": "Download video"
+  },
+  "preparing": {
+    "message": "Preparing download…"
+  },
+  "started": {
+    "message": "Download started"
+  },
+  "noMp4": {
+    "message": "No MP4 available for this video"
+  },
+  "reload": {
+    "message": "Reload the page and try again"
+  },
+  "expired": {
+    "message": "Link expired: reload the page"
+  },
+  "failed": {
+    "message": "Could not download the video"
+  },
+  "fallbackName": {
+    "message": "LinkedIn video"
+  }
+}

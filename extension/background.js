@@ -23,13 +23,13 @@ function toFilename(name) {
     .replace(/\s+/g, ' ')
     .trim();
   const short = Array.from(clean).slice(0, 110).join('').replace(/^[. ]+|[. ]+$/g, '');
-  return `${short || 'Vídeo de LinkedIn'}.mp4`;
+  return `${short || chrome.i18n.getMessage('fallbackName')}.mp4`;
 }
 
 async function download({ urls, name }) {
   // LinkedIn publica el mismo vídeo en varias calidades: el que más pesa es el mejor.
   const files = (await Promise.all(urls.filter(isLinkedInMedia).map(getSize))).filter(Boolean);
-  if (!files.length) return { error: 'El enlace ha caducado: recarga la página' };
+  if (!files.length) return { error: chrome.i18n.getMessage('expired') };
   const { url } = files.reduce((best, f) => (f.size > best.size ? f : best));
   const options = { url, conflictAction: 'uniquify' };
   try {
@@ -41,6 +41,6 @@ async function download({ urls, name }) {
 }
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  download(message).then(sendResponse, () => sendResponse({ error: 'No se ha podido descargar' }));
+  download(message).then(sendResponse, () => sendResponse({ error: chrome.i18n.getMessage('failed') }));
   return true;
 });

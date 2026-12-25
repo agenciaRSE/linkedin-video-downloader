@@ -1,0 +1,32 @@
+{
+  "name": {
+    "message": "Descargar vídeos de LinkedIn"
+  },
+  "description": {
+    "message": "Guarda el MP4 original de los vídeos de LinkedIn con un clic. Audio sincronizado, sin límites y sin cuenta."
+  },
+  "download": {
+    "message": "Descargar vídeo"
+  },
+  "preparing": {
+    "message": "Preparando la descarga…"
+  },
+  "started": {
+    "message": "Descarga iniciada"
+  },
+  "noMp4": {
+    "message": "Este vídeo no tiene MP4 para descargar"
+  },
+  "reload": {
+    "message": "Recarga la página y vuelve a probar"
+  },
+  "expired": {
+    "message": "El enlace ha caducado: recarga la página"
+  },
+  "failed": {
+    "message": "No se ha podido descargar"
+  },
+  "fallbackName": {
+    "message": "Vídeo de LinkedIn"
+  }
+}

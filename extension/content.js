@@ -6,7 +6,8 @@
     done: 'm5 12.5 4.5 4.5L19 7.5',
     error: 'M12 6v7m0 4v.5',
   };
-  const LABEL = 'Descargar vídeo';
+  const t = (key) => chrome.i18n.getMessage(key);
+  const LABEL = t('download');
 
   function getUrls(video) {
     let urls = [];
@@ -53,20 +54,20 @@
   async function download(video, button) {
     if (button.dataset.state === 'busy') return;
     clearTimeout(button.resetTimer);
-    setState(button, 'busy', 'Preparando la descarga…');
+    setState(button, 'busy', t('preparing'));
     let error;
     try {
       const urls = getUrls(video);
       if (urls.length) {
         ({ error } = await chrome.runtime.sendMessage({ urls, name: getName(video) }));
       } else {
-        error = 'Este vídeo no tiene MP4 para descargar';
+        error = t('noMp4');
       }
     } catch {
       // Pasa al actualizar la extensión con la pestaña abierta.
-      error = 'Recarga la página y vuelve a probar';
+      error = t('reload');
     }
-    setState(button, error ? 'error' : 'done', error || 'Descarga iniciada');
+    setState(button, error ? 'error' : 'done', error || t('started'));
     button.resetTimer = setTimeout(() => setState(button, 'idle'), error ? 6000 : 2500);
   }
 
