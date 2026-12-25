@@ -1,0 +1,42 @@
+.lvd-button {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 40px;
+  max-width: calc(100% - 24px);
+  height: 40px;
+  padding: 0 9px;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.lvd-button:hover { background: #0a66c2; }
+.lvd-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lvd-button svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lvd-button span:empty { display: none; }
+.lvd-button[data-state="busy"] { cursor: progress; }
+.lvd-button[data-state="busy"] svg { animation: lvd-spin 0.8s linear infinite; }
+.lvd-button[data-state="done"] { background: #057642; }
+.lvd-button[data-state="error"] { background: #b24020; }
+@keyframes lvd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .lvd-button[data-state="busy"] svg { animation-duration: 3s; }
+}

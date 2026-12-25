@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Descargar vídeos de LinkedIn",
+  "version": "1.0.0",
+  "description": "Descarga el MP4 original de los vídeos de LinkedIn, con el audio en su sitio y sin límites.",
+  "minimum_chrome_version": "111",
+  "permissions": ["downloads"],
+  "host_permissions": ["https://*.licdn.com/*"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.linkedin.com/*"],
+      "js": ["page.js"],
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://*.linkedin.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "all_frames": true
+    }
+  ]
+}
